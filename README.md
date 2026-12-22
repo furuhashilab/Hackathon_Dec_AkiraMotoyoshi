@@ -6,7 +6,7 @@
 MapLibre GL JS で横瀬町の地形（3D・赤色立体図）に産総研シームレス地質図V2を重ねる。
 町内の地質は、面積で約7割が付加体（もとは海洋プレート上の堆積物・海底の岩石が陸側に押し付けられたもの）。初期視点は、町の北から南東の山地を見て、斜面に沿って 変成岩（青）→チャート（赤）→混在岩（茶）の帯が並ぶ様子が見える向きにしてある。
 
-**公開ページ**（GitHub Pages を有効にすると開ける）: <https://furuhashilab.github.io/Hackathon_Dec_AkiraMotoyoshi/>
+**公開ページ**: <https://furuhashilab.github.io/Hackathon_Dec_AkiraMotoyoshi/>
 
 ## 見かた・使い方
 
