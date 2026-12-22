@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>geo3d test</title>
+<link href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+<style>body{margin:0}#map{position:absolute;inset:0}</style></head><body><div id="map"></div><script>
+const map=new maplibregl.Map({container:'map',center:[139.106,35.986],zoom:13.5,pitch:65,bearing:20,maxPitch:85,style:{version:8,sources:{
+ dem:{type:'raster-dem',encoding:'terrarium',tileSize:256,maxzoom:15,tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png']},
+ geo:{type:'raster',tileSize:256,maxzoom:13,tiles:['https://gbank.gsj.jp/seamless/v2/api/1.2/tiles/{z}/{y}/{x}.png'],attribution:'シームレス地質図V2 © 産総研'},
+ red:{type:'raster',tileSize:256,maxzoom:14,tiles:['https://cyberjapandata.gsi.go.jp/xyz/sekishoku/{z}/{x}/{y}.png']}},
+ layers:[{id:'red',type:'raster',source:'red'},{id:'geo',type:'raster',source:'geo',paint:{'raster-opacity':.55}},
+ {id:'hs',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':.4}}],terrain:{source:'dem',exaggeration:1.5}}});
+map.on('idle',()=>{window.__idle=true});
+map.on('error',e=>{(window.__err=window.__err||[]).push(String(e.error&&e.error.message||e.error))});
+</script></body></html>

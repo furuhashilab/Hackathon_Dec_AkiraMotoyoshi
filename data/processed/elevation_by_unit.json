@@ -1,0 +1,133 @@
+{
+ "method": "Terrarium z13 grid sample, step 0.0004 deg",
+ "town": {
+  "n": 36779,
+  "mean": 576,
+  "median": 567,
+  "min": 213,
+  "max": 1288
+ },
+ "family": {
+  "付加体": {
+   "n": 25796,
+   "mean": 626,
+   "median": 610,
+   "min": 241,
+   "max": 1288
+  },
+  "変成岩": {
+   "n": 6097,
+   "mean": 612,
+   "median": 595,
+   "min": 255,
+   "max": 970
+  },
+  "堆積岩": {
+   "n": 4886,
+   "mean": 265,
+   "median": 259,
+   "min": 213,
+   "max": 372
+  }
+ },
+ "unit": {
+  "J1-22_sx_J1": {
+   "n": 14152,
+   "mean": 582,
+   "median": 579,
+   "min": 256,
+   "max": 1053
+  },
+  "K122-Pg12_mscpe_hc": {
+   "n": 9,
+   "mean": 329,
+   "median": 325,
+   "min": 313,
+   "max": 349
+  },
+  "C13-Tr_sol_J1": {
+   "n": 13,
+   "mean": 655,
+   "median": 659,
+   "min": 629,
+   "max": 681
+  },
+  "C13-J1_soh_J1": {
+   "n": 2902,
+   "mean": 652,
+   "median": 652,
+   "min": 394,
+   "max": 1009
+  },
+  "N1_sosma": {
+   "n": 774,
+   "mean": 256,
+   "median": 245,
+   "min": 213,
+   "max": 355
+  },
+  "Q32-33_std": {
+   "n": 732,
+   "mean": 240,
+   "median": 239,
+   "min": 216,
+   "max": 278
+  },
+  "J24-K11_sx_J3": {
+   "n": 2113,
+   "mean": 400,
+   "median": 374,
+   "min": 241,
+   "max": 916
+  },
+  "K122-Pg12_mrbs_hc": {
+   "n": 6088,
+   "mean": 613,
+   "median": 596,
+   "min": 255,
+   "max": 970
+  },
+  "P12-Tr32_vbs_o_J3": {
+   "n": 1474,
+   "mean": 799,
+   "median": 798,
+   "min": 306,
+   "max": 1288
+  },
+  "P12-J31_soh_J3": {
+   "n": 2321,
+   "mean": 913,
+   "median": 907,
+   "min": 564,
+   "max": 1283
+  },
+  "N1_soc": {
+   "n": 3250,
+   "mean": 272,
+   "median": 268,
+   "min": 219,
+   "max": 372
+  },
+  "Q22_std": {
+   "n": 130,
+   "mean": 285,
+   "median": 288,
+   "min": 258,
+   "max": 303
+  },
+  "P12-J_sol_J3": {
+   "n": 1803,
+   "mean": 733,
+   "median": 701,
+   "min": 366,
+   "max": 1165
+  },
+  "C13-P1_vbs_o_J1": {
+   "n": 1018,
+   "mean": 549,
+   "median": 551,
+   "min": 271,
+   "max": 838
+  }
+ }
+}

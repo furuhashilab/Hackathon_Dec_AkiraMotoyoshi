@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YOKOZE Atlas — 横瀬の地形×地質 3D</title>
+<meta name="description" content="横瀬町の地面は、もとは海の底だった。3D地形に産総研シームレス地質図を重ねて見る。">
+<link href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css" rel="stylesheet">
+<link href="css/app.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+</head><body>
+<div id="map" role="application" aria-label="横瀬町の地形と地質の3D地図"></div>
+
+<aside id="sheet" aria-label="解説パネル">
+ <button id="grip" aria-label="パネルを開閉"><span></span></button>
+ <header><h1>YOKOZE Atlas</h1><p>横瀬の地形×地質 3D</p></header>
+ <nav id="tabs" role="tablist">
+  <button role="tab" data-tab="tour" aria-selected="true">ツアー</button>
+  <button role="tab" data-tab="legend">凡例</button>
+  <button role="tab" data-tab="detail">詳細</button>
+  <button role="tab" data-tab="about">データ</button>
+ </nav>
+ <div id="panes">
+  <section id="pane-tour" class="pane" role="tabpanel">
+   <div id="tour-card"></div>
+   <div id="tour-nav"><button id="prev" aria-label="前へ">‹ 前へ</button><div id="dots"></div><button id="next" class="primary" aria-label="次へ">次へ ›</button></div>
+  </section>
+  <section id="pane-legend" class="pane" role="tabpanel" hidden>
+   <p class="hint">岩の種類をタップすると、その岩だけが際立つ。</p>
+   <div id="rows"></div>
+   <div class="ctrl"><label for="op">地質の濃さ</label><input id="op" type="range" min="0" max="100" value="72"><output id="op-o">72</output></div>
+   <div class="ctrl"><label for="ex">地形の強調</label><input id="ex" type="range" min="10" max="40" value="15"><output id="ex-o">1.5×</output></div>
+   <div class="ctrl"><span>下地</span><div class="seg" id="base"><button data-b="red" aria-pressed="true">赤色立体図</button><button data-b="shade" aria-pressed="false">陰影</button></div></div>
+   <div class="ctrl btns"><button id="clear">強調を解除</button><button id="home">⟲ 初期視点</button></div>
+  </section>
+  <section id="pane-detail" class="pane" role="tabpanel" hidden>
+   <div id="detail"><p class="hint">地図の色をクリック（タップ）するか、凡例の行を選ぶと、ここに解説が出る。</p></div>
+  </section>
+  <section id="pane-about" class="pane" role="tabpanel" hidden>
+   <h2>このデータについて</h2>
+   <ul class="src">
+    <li><b>地質</b> 20万分の1日本シームレス地質図V2（区画5339）© 産総研 地質調査総合センター。町境で切り出し、表示色を付与するなど加工。<a href="https://gbank.gsj.jp/seamless/" target="_blank" rel="noopener">出典</a></li>
+    <li><b>町境</b> 国土数値情報 行政区域データ（国土交通省, 2024-01-01）をもとに作成。</li>
+    <li><b>地図</b> 国土地理院（赤色立体図）。<b>標高</b> AWS Terrain Tiles。</li>
+   </ul>
+   <h2>限界と未確認のこと</h2>
+   <ul class="lim">
+    <li>地質図は縮尺20万分の1。町内の細かな岩の境目や小さな露頭は表せない。</li>
+    <li>町の最北部（北緯36.0°より北、町の約2%）は、区画の端のため地質データがない。</li>
+    <li>町境は国土数値情報の注記どおり、一部が暫定。</li>
+    <li>年代の数値は国際年代層序表の区切りをもとにした概数（目安）。岩の成り立ちの説明は一般的な解説で、横瀬町で個別に確かめたものではない。</li>
+    <li>標高の統計は約35 m間隔の格子点による概算。</li>
+    <li>配色は独自。元の標準色は「詳細」に表示。</li>
+   </ul>
+   <p class="small">作成: 古橋研究室オンラインハッカソン 2026-2027 12月分。コード・加工データは CC BY 4.0。</p>
+  </section>
+ </div>
+</aside>
+
+<div id="credit">地質: 産総研 地質調査総合センター（加工）／ 町境: 国土数値情報（国交省）／ 地図: 国土地理院 ／ 標高: AWS Terrain Tiles</div>
+
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-h">
+ <div class="card">
+  <p class="eyebrow">YOKOZE ATLAS</p>
+  <h2 id="intro-h">この町の地面は、<br>もとは海の底だった。</h2>
+  <p>埼玉県横瀬町の地形を3Dで見ながら、地面をつくる岩の「出身」をたどる地図。色は岩の種類を表す。</p>
+  <ul><li>ドラッグで回転・移動、ホイールかピンチで拡大</li><li>色をクリックすると、その岩の解説が出る</li></ul>
+  <div class="btns"><button id="go-tour" class="primary">ツアーを始める（約3分）</button><button id="go-free">自由に見る</button></div>
+ </div>
+</div>
+
+<template id="diagram">
+<svg viewBox="0 0 320 200" role="img" aria-label="付加体のでき方の模式図。海洋プレートが陸の下へ沈むとき、海底の岩（玄武岩・石灰岩・チャート・砂泥）が陸側にはぎ取られて積み重なる。縮尺なし。">
+ <defs><clipPath id="wedge"><path d="M170 106 L200 74 L214 100 L246 148 L212 132 Z"/></clipPath></defs>
+ <rect width="320" height="200" fill="#e6f0f5"/>
+ <path d="M0 40 H196" stroke="#8fb4c8" stroke-width="1" stroke-dasharray="3 3"/>
+ <text x="8" y="32" class="d-t">海</text>
+ <path d="M196 40 L320 30 V193 L300 181 L246 150 L214 100 L200 74 Z" fill="#d9d2c5"/>
+ <text x="270" y="80" class="d-t">陸</text>
+ <!-- 海洋プレート: 下から 玄武岩 → チャート → 砂泥 -->
+ <path d="M0 100 L170 110 L320 193 V200 L300 200 L170 128 L0 118 Z" fill="#1f5a3a"/>
+ <path d="M0 92 L170 102 V110 L0 100 Z" fill="#a3173a"/>
+ <path d="M0 80 L170 90 V102 L0 92 Z" fill="#a69886"/>
+ <!-- 海山と石灰岩の帽子 -->
+ <path d="M20 96 Q58 54 100 100 Z" fill="#1f5a3a"/>
+ <path d="M38 80 Q58 62 80 82 Q58 76 38 80 Z" fill="#f7d6c8" stroke="#bf9c8c" stroke-width=".6"/>
+ <!-- 付加体のくさび(はぎ取られた断片が積み重なる) -->
+ <g clip-path="url(#wedge)">
+  <rect x="160" y="60" width="100" height="100" fill="#7a3b1c"/>
+  <path d="M158 112 L206 62" stroke="#a3173a" stroke-width="7"/>
+  <path d="M176 124 L226 78" stroke="#f7d6c8" stroke-width="5"/>
+  <path d="M190 136 L244 90" stroke="#1f5a3a" stroke-width="6"/>
+  <path d="M170 100 L214 60" stroke="#a3173a" stroke-width="3"/>
+ </g>
+ <path d="M170 106 L200 74 L214 100 L246 148 L212 132 Z" fill="none" stroke="#3b2a1e" stroke-width=".8"/>
+ <!-- ラベル -->
+ <g class="d-s">
+  <rect x="8" y="130" width="9" height="9" fill="#a69886"/><text x="22" y="138">砂・泥</text>
+  <rect x="8" y="143" width="9" height="9" fill="#a3173a"/><text x="22" y="151">チャート（深海の殻）</text>
+  <rect x="8" y="156" width="9" height="9" fill="#1f5a3a"/><text x="22" y="164">玄武岩（海底火山）</text>
+  <rect x="8" y="169" width="9" height="9" fill="#f7d6c8" stroke="#bf9c8c" stroke-width=".6"/><text x="22" y="177">石灰岩（サンゴ礁）</text>
+ </g>
+ <path d="M128 150 H186" stroke="#1d3a44" stroke-width="2.4"/><path d="M188 150 l-8 -5 v10 z" fill="#1d3a44"/>
+ <text x="128" y="166" class="d-s">海洋プレートの動き</text>
+ <text x="172" y="58" class="d-t b" text-anchor="middle">付加体（混在岩）</text>
+ <path d="M176 62 L196 88" stroke="#333" stroke-width=".8"/>
+ <text x="14" y="56" class="d-s">海山の上の石灰岩</text><path d="M60 60 L58 70" stroke="#333" stroke-width=".7"/>
+ <text x="8" y="195" class="d-s">模式図（縮尺なし）</text>
+</svg>
+</template>
+<script src="js/app.js"></script>
+</body></html>

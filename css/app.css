@@ -1,0 +1,106 @@
+:root{--ink:#1d2326;--sub:#5a656b;--line:#d9dfe2;--bg:#fbfaf7;--accent:#a3173a;--sheet-w:360px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;font-size:14px;line-height:1.65;color:var(--ink);background:#dfe6e0}
+button{font:inherit;color:inherit;cursor:pointer}
+#map{position:absolute;inset:0}
+
+/* パネル */
+#sheet{position:absolute;z-index:5;left:10px;top:10px;max-height:calc(100% - 20px);width:var(--sheet-w);background:var(--bg);border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.28);display:flex;flex-direction:column;overflow:hidden}
+#grip{display:none}
+#sheet header{padding:12px 16px 4px;display:flex;align-items:baseline;gap:10px}
+#sheet h1{margin:0;font-size:17px;letter-spacing:.06em}
+#sheet header p{margin:0;font-size:12px;color:var(--sub)}
+#tabs{display:flex;border-bottom:1px solid var(--line);padding:0 8px}
+#tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:8px 2px 6px;font-size:13px;color:var(--sub)}
+#tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--accent)}
+#panes{flex:1 1 auto;min-height:0;overflow:auto;padding:14px 16px 16px}
+.pane[hidden]{display:none}
+.hint{margin:0 0 8px;font-size:12px;color:var(--sub)}
+.small{font-size:11.5px;color:var(--sub)}
+
+/* ツアー */
+#tour-card h2{margin:0 0 6px;font-size:18px;line-height:1.4}
+#tour-card .tag{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.08em}
+#tour-card p{margin:.5em 0}
+#tour-card .stat{font-size:12px;color:var(--sub);border-left:3px solid var(--line);padding-left:8px}
+#tour-card svg{width:100%;height:auto;border-radius:6px;margin:6px 0;border:1px solid var(--line)}
+.d-t{font-size:10px;fill:#233}.d-s{font-size:8.5px;fill:#233}.b{font-weight:700;font-size:10px}
+#tour-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;position:sticky;bottom:-16px;background:linear-gradient(transparent,var(--bg) 30%);padding:10px 0 0}
+#tour-nav button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px}
+#tour-nav button.primary,.btns .primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+#tour-nav button:disabled{opacity:.35;cursor:default}
+#dots{display:flex;gap:6px}
+#dots i{width:8px;height:8px;border-radius:50%;background:#cfd6d9}
+#dots i.on{background:var(--accent)}
+
+/* 凡例 */
+#rows h3{margin:10px 0 3px;font-size:12px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:2px}
+#rows h3 span{font-weight:400;color:var(--sub)}
+.row{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;border-radius:6px;padding:3px 4px;text-align:left;font-size:12.5px}
+.row:hover,.row.sel{background:#efeae0}
+.row .sw{flex:none;width:16px;height:16px;border-radius:3px;border:1px solid rgba(0,0,0,.4)}
+.row small{margin-left:auto;color:var(--sub);white-space:nowrap}
+.ctrl{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px}
+.ctrl label,.ctrl>span{flex:none;width:5.5em;color:var(--sub)}
+.ctrl input[type=range]{flex:1;min-width:0}
+.ctrl output{width:3em;text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:3px 10px;font-size:12px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ctrl.btns{flex-wrap:wrap}
+.ctrl.btns button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 10px;font-size:12px}
+.ctrl.btns label{width:auto}
+
+/* 詳細 */
+#detail .head{display:flex;gap:10px;align-items:center}
+#detail .sw{flex:none;width:34px;height:34px;border-radius:6px;border:1px solid rgba(0,0,0,.4)}
+#detail h2{margin:0;font-size:17px;line-height:1.35}
+#detail .badge{display:inline-block;font-size:11px;background:#efeae0;border-radius:10px;padding:0 8px;margin-top:2px;color:var(--sub)}
+#detail p{margin:.6em 0}
+#detail dl{display:grid;grid-template-columns:5.5em 1fr;gap:3px 8px;margin:.6em 0;font-size:12.5px}
+#detail dt{color:var(--sub)}#detail dd{margin:0}
+#detail .bar{height:8px;background:#e6e9ea;border-radius:4px;overflow:hidden;margin-top:3px}
+#detail .bar i{display:block;height:100%;background:var(--accent)}
+#detail .orig{font-size:11.5px;color:var(--sub);border-top:1px solid var(--line);padding-top:6px;margin-top:8px}
+#detail .orig i{display:inline-block;width:10px;height:10px;border:1px solid rgba(0,0,0,.4);vertical-align:-1px;margin-right:4px}
+#detail button.go{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 12px;margin-top:6px}
+#pane-about h2{font-size:14px;margin:0 0 4px}
+#pane-about ul{margin:0 0 14px;padding-left:1.2em;font-size:12.5px}
+#pane-about li{margin:3px 0}
+
+/* 地図まわり */
+#credit{position:absolute;z-index:4;left:calc(var(--sheet-w) + 20px);right:0;bottom:0;padding:1px 8px;font-size:10px;line-height:1.4;color:#333;background:rgba(255,255,255,.8);pointer-events:none}
+.maplibregl-ctrl-bottom-right{bottom:16px}
+
+/* 導入 */
+#intro{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(20,28,32,.55);padding:16px}
+#intro.off{display:none}
+#intro .card{background:var(--bg);border-radius:14px;padding:26px 28px;max-width:460px;box-shadow:0 8px 40px rgba(0,0,0,.4)}
+#intro .eyebrow{margin:0;font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700}
+#intro h2{margin:6px 0 10px;font-size:26px;line-height:1.3}
+#intro p{margin:.4em 0}
+#intro ul{margin:8px 0 14px;padding-left:1.2em;font-size:12.5px;color:var(--sub)}
+#intro .btns{display:flex;gap:10px;flex-wrap:wrap}
+#intro .btns button{border:1px solid var(--line);background:#fff;border-radius:22px;padding:8px 18px}
+#intro .btns button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* スマホ: 下部シート */
+@media (max-width:700px){
+ :root{--sheet-h:46vh}
+ #sheet{left:0;right:0;top:auto;bottom:0;width:auto;max-height:none;height:var(--sheet-h);border-radius:14px 14px 0 0;transition:height .25s}
+ #sheet.min{height:92px}
+ #sheet.min #panes{display:none}
+ #grip{display:block;width:100%;background:none;border:0;padding:6px 0 0;height:16px}
+ #grip span{display:block;width:40px;height:4px;border-radius:2px;background:#c5cccf;margin:0 auto}
+ #sheet header{padding:0 14px;display:none}
+ #panes{padding:10px 14px 14px}
+ #tour-card h2{font-size:16px}
+ #tour-card svg{max-height:22vh}
+ #credit{left:0;bottom:auto;top:0;font-size:9px;text-align:center}
+ .maplibregl-ctrl-bottom-right{bottom:calc(var(--sheet-h) + 6px)}
+ body:has(#sheet.min) .maplibregl-ctrl-bottom-right{bottom:100px}
+ .maplibregl-ctrl-top-right{top:18px}
+ #intro h2{font-size:22px}
+ #intro .card{padding:20px}
+}
